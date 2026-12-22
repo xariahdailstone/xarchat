@@ -67,6 +67,13 @@ class CancellationTokenImpl implements CancellationToken {
 export class CancellationTokenSource implements IDisposable {
     static readonly DefaultToken: CancellationToken = new NoneCancellationTokenImpl();
 
+    static createdLinkedSource(ct: CancellationToken): CancellationTokenSource {
+        const result = new CancellationTokenSource();
+        const cancelReg = ct.register(() => result.cancel());
+        result.addDisposedHandler(() => cancelReg.dispose());
+        return result;
+    }
+
     constructor() {
     }
 
@@ -82,6 +89,9 @@ export class CancellationTokenSource implements IDisposable {
                 this._cancelAfterHandler.dispose();
                 this._cancelAfterHandler = null;
             }
+            for (let h of this._disposedHandlers.values()) {
+                try { h(); } catch { }
+            }
         }
     }
 
@@ -89,10 +99,18 @@ export class CancellationTokenSource implements IDisposable {
 
     get isDisposed() { return this._disposed; }
 
+    private readonly _disposedHandlers: Set<() => any> = new Set();
+    addDisposedHandler(callback: () => any): IDisposable {
+        this._disposedHandlers.add(callback);
+        return asDisposable(() => {
+            this._disposedHandlers.delete(callback);
+        })
+    }
+
     cancel() {
         if (!this._disposed) {
-            this._disposed = true;
             this._token.cancel();
+            this.dispose();
         }
     }
 

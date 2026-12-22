@@ -21,5 +21,8 @@ namespace XarChat.Backend.Features.FListApi
 
         [JsonPropertyName("width")]
         public required string Width { get; set; }
+
+        [JsonPropertyName("gallery_id")]
+        public int? GalleryId { get; set; }
     }
 }
