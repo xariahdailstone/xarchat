@@ -10,6 +10,9 @@ namespace XarChat.Backend.Features.FListApi
         [JsonPropertyName("character_list")]
         public required List<ProfileInfoCharacterListItem> CharacterList { get; set; }
 
+        [JsonPropertyName("galleries")]
+        public List<ProfileInfoGalleryListItem>? Galleries { get; set; }
+
         [JsonPropertyName("created_at")]
         public long CreatedAt { get; set; }
 

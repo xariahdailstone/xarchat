@@ -9,7 +9,7 @@ import { CharacterProfileDialogViewModel } from "./CharacterProfileDialogViewMod
 import { CharacterProfileFriendsViewModel } from "./CharacterProfileFriendsViewModel";
 import { CharacterProfileAltViewModel } from "./CharacterProfileAltViewModel";
 import { CharacterProfileDetailKinkSetViewModel } from "./CharacterProfileDetailKinkSetViewModel";
-import { CharacterProfileDetailImageInfoViewModel } from "./CharacterProfileDetailImageInfoViewModel";
+import { CharacterProfileDetailGalleryInfoViewModel, CharacterProfileDetailImageInfoViewModel } from "./CharacterProfileDetailImageInfoViewModel";
 import { CharacterProfileDetailSectionInfoViewModel } from "./CharacterProfileDetailSectionInfoViewModel";
 import { CharacterProfileDetailSummaryInfoViewModel } from "./CharacterProfileDetailSummaryInfoViewModel";
 import { CharacterGuestbookPostViewModel, CharacterGuestbookViewModel } from "./CharacterGuestbookViewModel";
@@ -94,6 +94,21 @@ export class CharacterProfileDetailViewModel extends ObservableBase {
             this.images.push(i);
         }
 
+        if (profileInfo.galleries != null) {
+            for (let galleryInfo of profileInfo.galleries) {
+                const g = new CharacterProfileDetailGalleryInfoViewModel(activeLoginViewModel, galleryInfo);
+                this.galleries.push(g);
+            }
+        }
+        else {
+            const g = new CharacterProfileDetailGalleryInfoViewModel(activeLoginViewModel, {
+                gallery_id: 1,
+                name: "All Images",
+                count: profileInfo.images.length
+            });
+            this.galleries.push(g);
+        }
+
         this.kinks = new CharacterProfileDetailKinkSetViewModel(profileInfo, myProfileInfo, kinksList, profileFieldsInfo, mappingList);
 
         for (let altName of profileInfo.character_list) {
@@ -173,6 +188,9 @@ export class CharacterProfileDetailViewModel extends ObservableBase {
 
     @observableProperty
     images: Collection<CharacterProfileDetailImageInfoViewModel> = new Collection();
+
+    @observableProperty
+    galleries: Collection<CharacterProfileDetailGalleryInfoViewModel> = new Collection();
 
     @observableProperty
     kinks: CharacterProfileDetailKinkSetViewModel;

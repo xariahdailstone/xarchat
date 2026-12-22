@@ -34,6 +34,10 @@ export class CharacterProfileDialogInner extends RenderingComponentBase<Characte
     get selectedTab(): string { return this._selectedTab.value; }
     set selectedTab(value: string) { this._selectedTab.value = value; }
 
+    private readonly _selectedGalleryId: ObservableValue<number> = new ObservableValue(-1);
+    get selectedGalleryId(): number { return this._selectedGalleryId.value; }
+    set selectedGalleryId(value: number) { this._selectedGalleryId.value = value; }
+
     private readonly _expandedKinksets: ObservableValue<CharacterProfileDetailKinkItemViewModel[]> = new ObservableValue([]);
     get expandedKinksets(): CharacterProfileDetailKinkItemViewModel[] { return this._expandedKinksets.value; }
     set expandedKinksets(value) { this._expandedKinksets.value = value; }
@@ -274,10 +278,44 @@ export class CharacterProfileDialogInner extends RenderingComponentBase<Characte
         }
         else {
             const elImages = <div classList="profile-main-images" id="elProfileImages"></div>;
+
+            let selectedGalleryId: number = 0;
+
+            const elTabs = <div classList="profile-main-images-galleries"></div>;
+            elTabs.children = [];
+            let isFirstGallery = true;
+            for (let galleryInfo of vm.profileDetails.galleries) {
+                const isSelectedGalleryTab = (this.selectedGalleryId == galleryInfo.galleryId ||
+                    (this.selectedGalleryId == -1 && isFirstGallery));
+
+                const elSingleTab = <div 
+                    class={{
+                        "profile-main-images-galleries-tab": true,
+                        "selected": isSelectedGalleryTab
+                    }} on={{
+                        "click": () => {
+                            this.selectedGalleryId = galleryInfo.galleryId;
+                        }
+                    }}>{galleryInfo.name} ({galleryInfo.count})</div>;
+                if (isSelectedGalleryTab) {
+                    selectedGalleryId = galleryInfo.galleryId;
+                }
+
+                elTabs.children.push(elSingleTab);
+                isFirstGallery = false;
+            }
+            elImages.children!.push(elTabs);
+
+            const elImagesInner = <div classList="profile-main-images-images" key={`imagesgallery-${selectedGalleryId}`}></div>;
+            elImagesInner.children = [];
+            elImages.children!.push(elImagesInner);
+
             for (let imageInfo of vm.profileDetails.images) {
-                const elImage = <div classList="image-thumbnail" style={{ "backgroundImage": `url(${imageInfo.thumbnailUrl})` }} title={imageInfo.description}
-                    on={{ "click": () => imageInfo.click() }}></div>;
-                elImages.children!.push(elImage);
+                if (imageInfo.galleryId == selectedGalleryId) {
+                    const elImage = <div classList="image-thumbnail" style={{ "backgroundImage": `url(${imageInfo.thumbnailUrl})` }} title={imageInfo.description}
+                        on={{ "click": () => imageInfo.click() }}></div>;
+                    elImagesInner.children.push(elImage);
+                }
             }
             return {
                 id: "images",
