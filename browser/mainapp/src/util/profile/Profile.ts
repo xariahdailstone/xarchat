@@ -16,6 +16,7 @@ export class Profile implements Omit<ProfileInfo, "kinks" | "infotags"> {
 
     get badges() { return this.pi.badges; }
     get character_list() { return this.pi.character_list; }
+    get galleries() { return this.pi.galleries; }
     get created_at() { return this.pi.created_at; }
     get custom_kinks() { return this.pi.custom_kinks; }
     get custom_title() { return this.pi.custom_title; }

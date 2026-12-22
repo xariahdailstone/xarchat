@@ -83,6 +83,7 @@ export interface GuestbookPostInfo {
 export interface ProfileInfo {
     readonly badges: CharacterBadge[];
     readonly character_list: CharacterListItem[];
+    readonly galleries: GalleryListItem[];
     readonly created_at: number;
     readonly custom_kinks: { [id: string]: CustomKinkInfo } | void[];
     readonly custom_title: string | null;
@@ -104,6 +105,11 @@ export interface ProfileInfo {
 export interface CharacterListItem {
     id: number;
     name: string;
+}
+export interface GalleryListItem{
+    gallery_id: number;
+    name: string;
+    count: number;
 }
 export interface InfoTags {
     [id: string]: string;
@@ -129,6 +135,7 @@ export interface ImageInfo {
     image_id: string;
     sort_order: string;
     width: string;
+    gallery_id?: number;
 }
 export interface InlineInfo {
     hash: string;
