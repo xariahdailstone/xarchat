@@ -142,3 +142,4 @@
 * Fixed an issue where some types of lines drawn in chat messages using the strikethrough tag
   stopped showing properly.
 * Added support for the new profile image galleries.
+* Fixed some dialogs moving around incorrectly when tooltips are being shown.

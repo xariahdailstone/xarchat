@@ -75,7 +75,7 @@ export class PartnerSearch extends RenderingStageViewComponent<PartnerSearchView
                         }}>Reset</button>
                     </div>
                 </div>
-                <div classList={[ "results" ]}>
+                <div classList={[ "results", "scrollable" ]}>
                     { this.renderResults(vm, renderDisposables) }
                 </div>
             </>;
@@ -249,7 +249,7 @@ export class PartnerSearch extends RenderingStageViewComponent<PartnerSearchView
             }
         }
 
-        return <div classList={[ "parameters-section-listbox" ]}>
+        return <div classList={[ "parameters-section-listbox", "scrollable" ]}>
             { items }
         </div>;
     }

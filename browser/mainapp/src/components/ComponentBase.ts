@@ -122,6 +122,7 @@ export abstract class ComponentBase<TViewModel> extends HTMLElement {
         const elMain = document.createElement("div");
         elMain.id = "elMain";
         elMain.classList.add(`component-${this.constructor.name}`);
+        elMain.classList.add('scrollable');
         elMain.style.opacity = "0";
         this._sroot.appendChild(elMain);
 
