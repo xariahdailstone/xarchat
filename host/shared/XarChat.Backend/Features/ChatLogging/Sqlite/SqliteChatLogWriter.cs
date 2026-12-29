@@ -692,29 +692,6 @@ namespace XarChat.Backend.Features.ChatLogging.Sqlite
             return fi.Length;
         }
 
-        public async Task<List<string>> GetChannelHintsFromPartialNameAsync(string partialChannelName,
-            CancellationToken cancellationToken)
-        {
-            throw new NotImplementedException();
-        }
-
-        public async Task<List<string>> GetPMConvoHintsFromPartialNameAsync(string myCharacterName, string partialInterlocutorName,
-            CancellationToken cancellationToken)
-        {
-            throw new NotImplementedException();
-        }
-
-        public async Task<bool> ValidateChannelInLogsAsync(string channelName, CancellationToken cancellationToken)
-        {
-            throw new NotImplementedException();
-        }
-
-        public async Task<bool> ValidatePMConvoInLogsAsync(
-            string myCharacterName, string interlocutorName, CancellationToken cancellationToken)
-        {
-            throw new NotImplementedException();
-        }
-
         public async Task LogChannelMessageAsync(
             string myCharacterName,
             string channelName, string channelTitle, 

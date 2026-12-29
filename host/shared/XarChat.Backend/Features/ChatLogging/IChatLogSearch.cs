@@ -4,7 +4,7 @@ namespace XarChat.Backend.Features.ChatLogging
 {
     public interface IChatLogSearch
     {
-        Task<long> GetLogFileSizeAsync(CancellationToken cancellationToken);
+        //Task<long> GetLogFileSizeAsync(CancellationToken cancellationToken);
 
         Task<int> GetSearchResultCountAsync(SearchCriteria criteria, CancellationToken cancellationToken);
 
@@ -25,11 +25,6 @@ namespace XarChat.Backend.Features.ChatLogging
 
         Task<IReadOnlyList<LogCharacterInfo>> GetInterlocutorInfosAsync(
             string? myCharacterName, CancellationToken cancellationToken);
-
-        Task<bool> ValidateChannelInLogsAsync(string channelName, CancellationToken cancellationToken);
-
-        Task<bool> ValidatePMConvoInLogsAsync(
-            string myCharacterName, string interlocutorName, CancellationToken cancellationToken);
 
         Task<IList<RecentConversationInfo>> GetRecentConversationsAsync(
             string myCharacterName, int resultLimit, CancellationToken cancellationToken);

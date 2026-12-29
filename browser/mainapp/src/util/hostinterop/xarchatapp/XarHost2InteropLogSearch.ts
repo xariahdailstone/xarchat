@@ -10,30 +10,30 @@ export class XarHost2InteropLogSearch extends XarHost2InteropSession implements 
 
     prefix = "logsearch.";
 
-    async getHintsFromTermAsync(logsFor: CharacterName, kind: LogSearchKind, term: string, cancellationToken: CancellationToken): Promise<string[]> {
-        let result: string[] = [];
-        await this.sendAndReceiveAsync("getHintsFromTerm", { logsFor: logsFor.value, kind: kind, term: term }, cancellationToken, (rcmd, rdata) => {
-            if (rcmd == "gotHintsFromTerm") {
-                const hints: string[] = rdata.hints;
-                result = hints;
-            }
-        });
-        if (!result) {
-            result = [];
-        }
-        return result;
-    }
+    // async getHintsFromTermAsync(logsFor: CharacterName, kind: LogSearchKind, term: string, cancellationToken: CancellationToken): Promise<string[]> {
+    //     let result: string[] = [];
+    //     await this.sendAndReceiveAsync("getHintsFromTerm", { logsFor: logsFor.value, kind: kind, term: term }, cancellationToken, (rcmd, rdata) => {
+    //         if (rcmd == "gotHintsFromTerm") {
+    //             const hints: string[] = rdata.hints;
+    //             result = hints;
+    //         }
+    //     });
+    //     if (!result) {
+    //         result = [];
+    //     }
+    //     return result;
+    // }
 
-    async validateSearchTextAsync(logsFor: CharacterName, kind: LogSearchKind, searchText: string, cancellationToken: CancellationToken): Promise<boolean> {
-        let result: boolean = false;
-        await this.sendAndReceiveAsync("validateSearchText", { logsFor: logsFor.value, kind: kind, searchText: searchText }, cancellationToken, (rcmd, rdata) => {
-            if (rcmd == "validatedSearchText") {
-                const isValid: boolean = rdata.isValid;
-                result = isValid;
-            }
-        });
-        return result;
-    }
+    // async validateSearchTextAsync(logsFor: CharacterName, kind: LogSearchKind, searchText: string, cancellationToken: CancellationToken): Promise<boolean> {
+    //     let result: boolean = false;
+    //     await this.sendAndReceiveAsync("validateSearchText", { logsFor: logsFor.value, kind: kind, searchText: searchText }, cancellationToken, (rcmd, rdata) => {
+    //         if (rcmd == "validatedSearchText") {
+    //             const isValid: boolean = rdata.isValid;
+    //             result = isValid;
+    //         }
+    //     });
+    //     return result;
+    // }
 
     async performSearchAsync(logsFor: CharacterName, kind: LogSearchKind, searchText: string,
         dateAnchor: DateAnchor, date: Date, maxEntries: number, cancellationToken: CancellationToken): Promise<LogSearchResult[]> {
