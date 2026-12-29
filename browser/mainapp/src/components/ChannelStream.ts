@@ -48,7 +48,7 @@ export class ChannelStream extends ComponentBase<IChannelStreamViewModel> {
         HTMLUtils.assignStaticHTMLFragment(this.elMain, `
             <x-channelfiltersbar class="filtersbar" id="elFiltersBar"></x-channelfiltersbar>
             <div class="messagecontainerouter">
-                <div class="messagecontainer" id="elMessageContainer">
+                <div class="messagecontainer scrollable" id="elMessageContainer">
                 </div>
                 <div id="elBottomNotifications">
                     <div id="elSending">Sending...</div>

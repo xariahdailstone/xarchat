@@ -32,6 +32,7 @@ export class PopupFrame extends ComponentBase<PopupViewModel> {
                 for (let k of PopupFrame._registeredPopupTypes.keys()) {
                     if (v instanceof k) {
                         const dlgEl = new (PopupFrame._registeredPopupTypes.get(k)!)();
+                        dlgEl.classList.add("scrollable");
                         view = dlgEl as PopupBase<any>;
                         dlgEl.viewModel = v;
                         this.elMain.appendChild(dlgEl);

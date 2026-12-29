@@ -46,10 +46,10 @@ export class EIconSearchDialog extends DialogComponentBase<EIconSearchDialogView
                 <input class="theme-textbox searchbar-textbox" id="elTextbox" autocomplete="new-password" />
             </div>
             <div class="resultdisplay-container" id="elResultDisplayContainer">
-                <div class="resultdisplay-issearching">
+                <div class="resultdisplay-issearching scrollable">
                     <div class="resultdisplay-issearching-text">Searching...</div>
                 </div>
-                <div class="resultdisplay-welcomepage" id="elResultDisplayEmptyResults">
+                <div class="resultdisplay-welcomepage scrollable" id="elResultDisplayEmptyResults">
                     <div class="resultdisplay-welcome">
                         Enter your search criteria above, or choose from your favorite, most used, or recently used
                         eicons below.
@@ -79,11 +79,11 @@ export class EIconSearchDialog extends DialogComponentBase<EIconSearchDialogView
                         <x-eiconsetview class="resultdisplay-setview" id="elMostUsedSetView" updatefast="true" maxrows="2"></x-eiconsetview>
                     </div>
                 </div>
-                <div class="resultdisplay-innercontainer" id="elResultDisplayInnerContainer">
+                <div class="resultdisplay-innercontainer scrollable" id="elResultDisplayInnerContainer">
                     <div class="resultdisplay-sectiontitle">Search Results</div>
                     <x-eiconsetview class="resultdisplay-setview" id="elSetView"></x-eiconsetview>
                 </div>
-                <div class="resultdisplay-noresults" id="elResultDisplayInnerContainer">
+                <div class="resultdisplay-noresults scrollable" id="elResultDisplayInnerContainer">
                     <div class="resultdisplay-sectiontitle">Search Results</div>
                     <div class="resultdisplay-noresultstext">
                         No results found :(

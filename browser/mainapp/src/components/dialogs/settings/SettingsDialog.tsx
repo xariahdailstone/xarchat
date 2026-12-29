@@ -37,10 +37,10 @@ export class SettingsDialog extends DialogComponentBase<SettingsDialogViewModel>
                     { IterableUtils.asQueryable(vm.tabs).select(x => this.renderTab(x)).toArray() ?? "" }
                 </div>
                 <div classList={[ "contentarea" ]}>
-                    <div classList={[ "treeview" ]}>
+                    <div classList={[ "treeview", "scrollable" ]}>
                         { vm.selectedTab ? this.renderTreeViewPane(vm.selectedTab.settings) : "" }
                     </div>
-                    <div classList={["tabpanel"]}>
+                    <div classList={["tabpanel", "scrollable"]}>
                         { vm.selectedTab ? this.renderTabPane(vm, vm.selectedTab, d => args.addDisposable(d)) : "" }
                     </div>
                 </div>
@@ -83,7 +83,7 @@ export class SettingsDialog extends DialogComponentBase<SettingsDialogViewModel>
     }
 
     private renderTabPane(vm: SettingsDialogViewModel, tab: SettingsDialogTabViewModel, addDisposable: (d: ConvertibleToDisposable) => void): VNode {
-        return <div classList={["tabpane", "tabpane-standard"]}>
+        return <div classList={["tabpane", "scrollable", "tabpane-standard"]}>
             <div classList={["tabpane-description"]}>{ tab.tabInstructions }</div>
             { IterableUtils.asQueryable(tab.settings).select(x => this.renderSetting(vm, x, addDisposable)).toArray() }
         </div>;

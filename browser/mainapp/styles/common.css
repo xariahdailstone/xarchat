@@ -74,7 +74,18 @@
 
 .ignored { opacity: 0.4; }
 
-
+* {
+    scrollbar-gutter: auto;
+    scrollbar-width: none;
+    overflow-y: clip;
+}
+input,
+textarea,
+*.scrollable {
+    scrollbar-gutter: auto;
+    scrollbar-width: auto;
+    overflow: auto;
+}
 
 *::-webkit-scrollbar {
     width: 16px;

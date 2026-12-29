@@ -453,7 +453,7 @@ export class ChatsList extends RenderingComponentBase<ActiveLoginViewModel> {
         try {
             if (sectionOrdering == "pc")
             {
-                return <div key={`scroller-${vm.characterName.canonicalValue}`} id="scroller" classList={[ `density-${density}` ]}>
+                return <div key={`scroller-${vm.characterName.canonicalValue}`} id="scroller" classList={[ `density-${density}`, 'scrollable' ]}>
                     {this.renderPrivateMessagesSection(vm, unseenDotStyle, charStatusSubSet, nicknameSubSet)}
                     {this.renderPinnedChannelsSection(vm, unseenDotStyle)}
                     {this.renderUnpinnedChannelsSection(vm, unseenDotStyle)}
@@ -461,7 +461,7 @@ export class ChatsList extends RenderingComponentBase<ActiveLoginViewModel> {
             }
             else
             {
-                return <div key={`scroller-${vm.characterName.canonicalValue}`} id="scroller" classList={[ `density-${density}` ]}>
+                return <div key={`scroller-${vm.characterName.canonicalValue}`} id="scroller" classList={[ `density-${density}`, 'scrollable' ]}>
                     {this.renderPinnedChannelsSection(vm, unseenDotStyle)}
                     {this.renderUnpinnedChannelsSection(vm, unseenDotStyle)}
                     {this.renderPrivateMessagesSection(vm, unseenDotStyle, charStatusSubSet, nicknameSubSet)}

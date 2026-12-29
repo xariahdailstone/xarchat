@@ -44,7 +44,7 @@ export class ConfigureAutoAdsDialog extends DialogComponentBase<ConfigureAutoAds
                 <span classList="enablelabel">Auto Ad Posting is <b>{ vm.enabled ? "Enabled" : "Disabled" }</b>.</span>
             </div>
             <div classList="enablelistsep"></div>
-            <div classList="adlistcontainer">
+            <div classList={["adlistcontainer", "scrollable"]}>
                 { this.renderAdTitleList(vm, addDisposable) }
             </div>
             { this.renderAdDetailContainer(vm, addDisposable) }
@@ -188,7 +188,7 @@ export class ConfigureAutoAdsDialog extends DialogComponentBase<ConfigureAutoAds
             </label>
             <div classList="adchannelscontainer">
                 <div classList="channelslabel">Into these channels:</div>
-                <div classList="channelsset">{ this.renderSelectedChannelSet(vm, item, addDisposable) }</div>
+                <div classList={["channelsset", "scrollable"]}>{ this.renderSelectedChannelSet(vm, item, addDisposable) }</div>
             </div>
             <div classList="adonlinestatuscontainer">
                 <div classList="onlinestatuseslabel">When I am in one of these statuses:</div>

@@ -9,6 +9,8 @@
     width: 100%;
     height: 100%;
 
+    overflow: clip !important;
+
     display: grid;
     grid-template-rows: 6px auto;
     grid-template-columns: auto auto auto 1fr auto auto auto auto;

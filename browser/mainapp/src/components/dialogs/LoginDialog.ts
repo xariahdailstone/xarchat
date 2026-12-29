@@ -59,7 +59,7 @@ export class LoginDialog extends DialogComponentBase<LoginViewModel> {
                 <div class="instructions">
                     Select a character.
                 </div>
-                <div class="charslist">
+                <div class="charslist scrollable">
                     <div id="elCharsViewRecentContainer">
                         <div class="charslist-heading">Recently Used Characters</div>
                         <x-charslist id="elCharsViewRecent" isrecent="true">
