@@ -267,7 +267,7 @@ export class LogSearch3 extends StageViewComponent<LogSearch3ViewModel> {
         }
 
         return <div key="bottomresults-datepicker" class={{
-            "logsearch-main-bottom-results-datepicker": true
+            "logsearch-main-bottom-results-datepicker": true, "scrollable": true
         }}>
             {yearPicker}
             <div class={{ "logsearch-main-bottom-results-months": true }}>
