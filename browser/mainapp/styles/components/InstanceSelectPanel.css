@@ -14,6 +14,15 @@
     background-color: var(--bg-level-1);
     color: var(--fg-level-1);
     align-items: center;
+
+    --add-button-width: 20px;
+    --add-button-gap: 12px;
+}
+#elMain:has(.add-session:not(.hidden)) {
+    --avail-tabs-width: calc(100% - (var(--add-button-width) + var(--add-button-gap) + var(--add-button-gap)));
+}
+#elMain:has(.add-session.hidden) {
+    --avail-tabs-width: 100%;
 }
 
 #elInnerMain {
@@ -29,7 +38,13 @@
 }
 
 .tab {
-    width: 30%;
+    width: 18%;
+}
+@supports (width: calc(min((var(--avail-tabs-width) / 3), (var(--avail-tabs-width) / (sibling-count() + 1))))) {
+
+    .tab {
+        width: calc(min((var(--avail-tabs-width) / 3), (var(--avail-tabs-width) / (sibling-count() + 1))));
+    }
 }
 
 .tab-active {
@@ -42,7 +57,9 @@
     background-color: var(--bg-level-2);
     color: var(--fg-level-2);
     height: 70%;
+    width: var(--add-button-width);
+    margin-left: calc(var(--add-button-gap) / 2);
+    margin-right: calc(var(--add-button-gap) / 2);
     aspect-ratio: 1;
-    margin-left: 6px;
     border-radius: 8px;
 }

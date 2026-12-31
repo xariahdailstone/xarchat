@@ -31,10 +31,14 @@ class InstanceSelectPanel extends ComponentBase<AppViewModel> {
         this.watchExpr(vm => vm.logins, v => {
             elInnerMain.viewModel = v ?? null;
         });
-        this.watchExpr(vm => vm.logins.length, v => {
-            v = v ?? 0;
-            const count = v != null ? +v : 0;
-            elAddSession.classList.toggle("hidden", v >= 3);
+        // this.watchExpr(vm => vm.logins.length, v => {
+        //     v = v ?? 0;
+        //     const count = v != null ? +v : 0;
+        //     elAddSession.classList.toggle("hidden", v >= 3);
+        // });
+        this.watchExpr(vm => vm.canLoginMore, v => {
+            v = !!v;
+            elAddSession.classList.toggle("hidden", !v);
         });
         elAddSession.addEventListener("click", () => {
             const vm = this.viewModel;
@@ -44,6 +48,8 @@ class InstanceSelectPanel extends ComponentBase<AppViewModel> {
             }
         });
     }
+
+    protected override get isScrollable(): boolean { return false; }
 }
 
 @componentElement("x-instanceselectpaneltab")
@@ -109,4 +115,6 @@ class InstanceSelectPanelTab extends ComponentBase<ActiveLoginViewModel> {
             }
         });
     }
+
+    protected override get isScrollable(): boolean { return false; }
 }
