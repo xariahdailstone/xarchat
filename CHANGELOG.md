@@ -143,3 +143,4 @@
   stopped showing properly.
 * Added support for the new profile image galleries.
 * Fixed some dialogs moving around incorrectly when tooltips are being shown.
+* Increased the number of supported simultaneous logins from 3 to 5.
