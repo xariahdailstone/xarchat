@@ -400,7 +400,7 @@
 
     .profile-main-images-galleries {
         background-color: var(--bg-level-2);
-        width: calc(100% + 16px);
+        width: calc(100% + 8px);
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
@@ -414,6 +414,8 @@
         align-items: center;
         justify-items: center;
         border-bottom: 2px solid var(--bg-level-3-highlight);
+
+        &:not(:has(.profile-main-images-galleries-tab)) { display: none; }
 
         .profile-main-images-galleries-tab {
             background-color: var(--bg-level-2);
@@ -437,6 +439,7 @@
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
+        align-content: flex-start;
 
         gap: 8px;
 

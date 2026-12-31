@@ -24,8 +24,6 @@ import { LogSearchKind, DateAnchor, LogSearchResultChannelMessage, LogSearchResu
 import { XarHost2InteropLogSearch } from "./XarHost2InteropLogSearch";
 import { XarHost2InteropWindowCommand } from "./XarHost2InteropWindowCommand";
 import { XarHost2InteropSession } from "./XarHost2InteropSession";
-import { HostInteropLogSearch2 } from "../HostInteropLogSearch2";
-import { XarHost2HostInteropLogSearch2Impl } from "./XarHost2HostInteropLogSearch2Impl";
 import { IXarHost2HostInterop } from "./IXarHost2HostInterop";
 import { ChatWebSocket, NoCorsFetchArgs, NoCorsFetchResult, UrlLaunchedEventArgs } from "../IHostInterop";
 import { IObservable, Observable, ObservableValue } from "../../Observable";
@@ -72,9 +70,6 @@ export class XarHost2Interop implements IXarHost2HostInterop {
         }
 
         this.logSearch = new XarHost2InteropLogSearch();
-
-        // TODO:
-        this.logSearch2 = new XarHost2HostInteropLogSearch2Impl();
 
         this.noCorsProxy = new XarHost2InteropNoCorsSession();
 
@@ -181,7 +176,6 @@ export class XarHost2Interop implements IXarHost2HostInterop {
     readonly logger: Logger;
 
     readonly logSearch: XarHost2InteropLogSearch;
-    readonly logSearch2: HostInteropLogSearch2;
     readonly logFileMaintenance: XarHost2InteropLogFileMaintenance;
 
     readonly sessions: XarHost2InteropSession[];

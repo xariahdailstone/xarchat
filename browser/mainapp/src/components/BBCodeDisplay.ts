@@ -45,6 +45,8 @@ export class BBCodeDisplay extends ComponentBase<BBCodeParseResult | string> {
         });
     }
 
+    protected override get isScrollable(): boolean { return false; }
+
     protected override attributeChangedCallback(name: string, oldValue?: string, newValue?: string): void {
         if (name == ATTR_PARSER) {
             this._parser.value = newValue ?? null;

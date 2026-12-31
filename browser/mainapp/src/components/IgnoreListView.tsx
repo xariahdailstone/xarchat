@@ -41,7 +41,7 @@ export class IgnoreListView extends RenderingStageViewComponent<IgnoreListViewMo
 
         const result = <>
             <div classList={[ "ignorelist-title" ]}>Ignore List</div>
-            <div classList={[ "ignorelist-list" ]}>
+            <div classList={[ "ignorelist-list", "scrollable" ]}>
                 {itemNodes}
             </div>
         </>;

@@ -192,10 +192,10 @@ namespace XarChat.Backend.Features.ChatLogging.Sqlite.Search
             return (sb.ToString(), parameters);
         }
 
-        public Task<long> GetLogFileSizeAsync(CancellationToken cancellationToken)
-        {
-            return _logWriter.GetLogFileSizeAsync(cancellationToken);
-        }
+        //public Task<long> GetLogFileSizeAsync(CancellationToken cancellationToken)
+        //{
+        //    return _logWriter.GetLogFileSizeAsync(cancellationToken);
+        //}
 
         public async Task<int> GetSearchResultCountAsync(SearchCriteria criteria, CancellationToken cancellationToken)
         {
@@ -441,64 +441,6 @@ namespace XarChat.Backend.Features.ChatLogging.Sqlite.Search
                 CharacterName = cn,
                 CharacterGender = 0
             }).ToList();
-
-            return result;
-        }
-
-        public async Task<bool> ValidateChannelInLogsAsync(string channelName, CancellationToken cancellationToken)
-        {
-            var result = await RunWithDisposeCancellation(
-                cancellationToken: cancellationToken,
-                func: async (connection, cancellationToken) =>
-                {
-                    try
-                    {
-                        using var cmd = connection.CreateCommand();
-                        cmd.CommandText = @"
-                            select 1
-                            from channel c
-                            where c.channeltype = 'C' and c.name = @channame
-                        ";
-                        cmd.Parameters.Add("@channame", SqliteType.Text).Value = channelName;
-                        var count = Convert.ToInt32(await cmd.ExecuteScalarAsync(cancellationToken));
-                        return count > 0;
-                    }
-                    catch (Exception)
-                    {
-                        return false;
-                    }
-                });
-
-            return result;
-        }
-
-        public async Task<bool> ValidatePMConvoInLogsAsync(
-            string myCharacterName, string interlocutorName, CancellationToken cancellationToken)
-        {
-            var result = await RunWithDisposeCancellation(
-                cancellationToken: cancellationToken,
-                func: async (connection, cancellationToken) =>
-                {
-                    try
-                    {
-                        using var cmd = connection.CreateCommand();
-                        cmd.CommandText = @"
-                            select count(*)
-                            from channel c
-                            inner join character myc on myc.id = c.mycharacterid
-                            inner join character ilc on ilc.id = c.interlocutorcharacterid
-                            where c.channeltype = 'P' and myc.namelower = @mynamelower and ilc.namelower = @interlocutornamelower
-                        ";
-                        cmd.Parameters.Add("@mynamelower", SqliteType.Text).Value = myCharacterName.ToLower();
-                        cmd.Parameters.Add("@interlocutornamelower", SqliteType.Text).Value = interlocutorName.ToLower();
-                        var count = Convert.ToInt32(await cmd.ExecuteScalarAsync(cancellationToken));
-                        return count > 0;
-                    }
-                    catch (Exception)
-                    {
-                        return false;
-                    }
-                });
 
             return result;
         }

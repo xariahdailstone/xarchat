@@ -106,8 +106,8 @@ export class RecentConversations extends RenderingStageViewComponent<RecentConve
             <div classList={[ "recentconversations-description" ]}>
                 The most recent private messages you've been involved with are shown below.
             </div>
-            <div classList={[ "recentconversations-listcontainer" ]}>{contentNodes}</div>
-            <div classList={[ "recentconversations-previewcontainer" ]}>{previewNodes}</div>
+            <div classList={[ "recentconversations-listcontainer", "scrollable" ]}>{contentNodes}</div>
+            <div classList={[ "recentconversations-previewcontainer", "scrollable" ]}>{previewNodes}</div>
         </div>;
 
         return [vnode, asDisposable(...disposables)];

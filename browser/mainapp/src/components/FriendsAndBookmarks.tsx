@@ -86,7 +86,7 @@ export class FriendsAndBookmarks extends StageViewComponent<FriendsAndBookmarksV
 
         const result = <div key="friendrequests-section" classList={[ "section", "friendrequests-section" ]}>
             <div classList={[ "section-title", "friends-section-title" ]}>Incoming Friend Requests</div>
-            <div classList={[ "section-list", "friends-list" ]}>
+            <div classList={[ "section-list", "scrollable", "friends-list" ]}>
                 {freqNodes}
             </div>
         </div>;
@@ -133,7 +133,7 @@ export class FriendsAndBookmarks extends StageViewComponent<FriendsAndBookmarksV
         }
 
         return <>
-            <div classList={[ "section-list", "friends-list" ]}>
+            <div classList={[ "section-list", "scrollable", "friends-list" ]}>
                 {fgroupNodes}
             </div>
             <div classList={[ "section-buttons", "friends-buttons" ]}>
@@ -170,7 +170,7 @@ export class FriendsAndBookmarks extends StageViewComponent<FriendsAndBookmarksV
         }
 
         return <>
-            <div classList={[ "section-list", "bookmarks-list" ]}>
+            <div classList={[ "section-list", "scrollable", "bookmarks-list" ]}>
                 {bmNodes}
             </div>
             <div classList={[ "section-buttons", "bookmarks-buttons" ]}>

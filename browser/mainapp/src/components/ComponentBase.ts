@@ -122,6 +122,9 @@ export abstract class ComponentBase<TViewModel> extends HTMLElement {
         const elMain = document.createElement("div");
         elMain.id = "elMain";
         elMain.classList.add(`component-${this.constructor.name}`);
+        if (this.isScrollable) {
+            elMain.classList.add('scrollable');
+        }
         elMain.style.opacity = "0";
         this._sroot.appendChild(elMain);
 
@@ -140,6 +143,8 @@ export abstract class ComponentBase<TViewModel> extends HTMLElement {
 
         this.uniqueId = ComponentBase._nextUniqueId++;
     }
+
+    protected get isScrollable() { return true; }
 
     get ignoreParent() {
         return (this.getAttribute(ATTR_IGNOREPARENT) ?? "false") == "true";

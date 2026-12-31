@@ -31,7 +31,7 @@ export class AboutDialog extends DialogComponentBase<AboutViewModel> {
                 <div classList={[ "about-version" ]}>{vm.fullClientVersion}</div>
             </div>
             <div classList={[ "about-supportinfo" ]}>{ vm.supportInfo?.asVNode() }</div>
-            <div classList={[ "about-acknowledgements" ]}>{acknowledgements?.asVNode()}</div>
+            <div classList={[ "about-acknowledgements", "scrollable" ]}>{acknowledgements?.asVNode()}</div>
         </div>
 
         return [vnode, EmptyDisposable];

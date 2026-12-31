@@ -49,7 +49,7 @@ export class NotificationManager extends RenderingComponentBase<NotificationMana
     renderNotificationsContainer(args: RenderArguments, setState: INotificationSetState): VNode[] {
 
         return [
-            <div classList={[ "notifications-container-inner" ]} hook={{
+            <div classList={[ "notifications-container-inner", "scrollable" ]} hook={{
                     "insert": (vn) => {
                         const el = vn.elm as HTMLElement;
                         const edata = this.getElementData(el);

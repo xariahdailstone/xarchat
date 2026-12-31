@@ -234,7 +234,7 @@ export class CharacterProfileDialogInner extends RenderingComponentBase<Characte
         const vtiOverview: ViewTabInfo = {
             id: "overview",
             title: "Overview",
-            vnode: <div classList="profile-main-description" id="elProfileDescription">
+            vnode: <div classList={["profile-main-description", "scrollable"]} id="elProfileDescription">
                 <x-bbcodedisplay props={{ "viewModel": this.lastParseResult }} attrs={attrs}></x-bbcodedisplay>
             </div>
         };
@@ -246,7 +246,7 @@ export class CharacterProfileDialogInner extends RenderingComponentBase<Characte
             return null;
         }
         else {
-            const elDetails = <div classList="profile-main-details" id="elProfileDetail"></div>;
+            const elDetails = <div classList={["profile-main-details", "scrollable"]} id="elProfileDetail"></div>;
             for (let detailSection of vm.profileDetails.detailSections) {
                 const tblClasses: any = { "detail-infotag-group": true };
                 tblClasses["detail-infotag-group-" + detailSection.sectionTitle.toLowerCase().replace(" ", "-")] = true;
@@ -277,7 +277,7 @@ export class CharacterProfileDialogInner extends RenderingComponentBase<Characte
             return null;
         }
         else {
-            const elImages = <div classList="profile-main-images" id="elProfileImages"></div>;
+            const elImages = <div classList={["profile-main-images"]} id="elProfileImages"></div>;
 
             let selectedGalleryId: number = 0;
 
@@ -306,7 +306,7 @@ export class CharacterProfileDialogInner extends RenderingComponentBase<Characte
             }
             elImages.children!.push(elTabs);
 
-            const elImagesInner = <div classList="profile-main-images-images" key={`imagesgallery-${selectedGalleryId}`}></div>;
+            const elImagesInner = <div classList={["profile-main-images-images","scrollable"]} key={`imagesgallery-${selectedGalleryId}`}></div>;
             elImagesInner.children = [];
             elImages.children!.push(elImagesInner);
 
@@ -391,7 +391,7 @@ export class CharacterProfileDialogInner extends RenderingComponentBase<Characte
             populateKinks(elMaybeKinks, vm.profileDetails.kinks.maybe);
             populateKinks(elNoKinks, vm.profileDetails.kinks.no);
 
-            const vnode = <div classList="profile-main-kinks">
+            const vnode = <div classList={["profile-main-kinks", "scrollable"]}>
                 <div classList="kinks-column kinks-column-favorite">
                     <div classList="kinks-column-title">Favorite</div>
                     {elFavKinks}
@@ -422,7 +422,7 @@ export class CharacterProfileDialogInner extends RenderingComponentBase<Characte
             return null;
         }
         else {
-            const elAlts = <div classList="profile-main-alts"></div>;
+            const elAlts = <div classList={["profile-main-alts","scrollable"]}></div>;
             for (let talt of vm.profileDetails.alts) {
                 const elThisAlt = <div classList="profile-main-alts-item"
                     on={{ "click": (e) => { talt.click(e.target as HTMLElement); } }}>
@@ -480,7 +480,7 @@ export class CharacterProfileDialogInner extends RenderingComponentBase<Characte
             return null;
         }
         else {
-            const elGuestbook = <div classList="profile-main-guestbook">
+            const elGuestbook = <div classList={["profile-main-guestbook","scrollable"]}>
                 <x-characterguestbookpane props={{ "viewModel": vm.profileDetails.guestbook }}></x-characterguestbookpane>
             </div>;
             return {
