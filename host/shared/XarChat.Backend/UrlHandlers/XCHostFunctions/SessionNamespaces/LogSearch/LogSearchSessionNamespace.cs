@@ -28,14 +28,6 @@ namespace XarChat.Backend.UrlHandlers.XCHostFunctions.SessionNamespaces.LogSearc
             _chatLogWriter = chatLogWriter;
             _chatLogSearch = chatLogSearch;
 
-            this.RegisterTypedStreamCommandHandler<GetHintsFromTermArgs>(
-                "getHintsFromTerm",
-                GetHintsFromTermAsync);
-
-            this.RegisterTypedStreamCommandHandler<ValidateSearchTextArgs>(
-                "validateSearchText",
-                ValidateSearchTextAsync);
-
             this.RegisterTypedStreamCommandHandler<PerformChannelSearchArgs>(
                 "performChannelSearch",
                 PerformChannelSearchAsync);
@@ -80,66 +72,6 @@ namespace XarChat.Backend.UrlHandlers.XCHostFunctions.SessionNamespaces.LogSearc
 
         protected override JsonTypeInfo GetTypeInfo(Type type)
             => LogSearchSourceGenerationContext.Default.GetTypeInfo(type)!;
-
-        private async Task GetHintsFromTermAsync(StreamHandlerArgs<GetHintsFromTermArgs> args)
-        {
-            var cancellationToken = args.CancellationToken;
-
-            List<string> results;
-            switch (args.Data!.Kind)
-            {
-                case "pmconvo":
-                    results = await _chatLogWriter.GetPMConvoHintsFromPartialNameAsync(
-                        args.Data.LogsFor,
-                        args.Data.Term,
-                        cancellationToken);
-                    break;
-                case "channel":
-                    results = await _chatLogWriter.GetChannelHintsFromPartialNameAsync(
-                        args.Data.Term,
-                        cancellationToken);
-                    break;
-                default:
-                    results = new List<string>();
-                    break;
-            }
-
-            await args.WriteMessageAsync("gotHintsFromTerm", 
-                new GotHintsFromTermResponse() { Hints = results },
-                cancellationToken);
-        }
-
-        private async Task ValidateSearchTextAsync(StreamHandlerArgs<ValidateSearchTextArgs> args)
-        {
-            var cancellationToken = args.CancellationToken;
-
-            bool result;
-            switch (args.Data!.Kind)
-            {
-                case "pmconvo":
-                    {
-                        result = await _chatLogSearch.ValidatePMConvoInLogsAsync(
-                            args.Data.LogsFor,
-                            args.Data.SearchText,
-                            cancellationToken);
-                        break;
-                    }
-                case "channel":
-                    {
-                        result = await _chatLogSearch.ValidateChannelInLogsAsync(
-                            args.Data.SearchText,
-                            cancellationToken);
-                        break;
-                    }
-                default:
-                    result = false;
-                    break;
-            }
-
-            await args.WriteMessageAsync("validatedSearchText",
-                new ValidatedSearchTextResponse() { IsValid = result },
-                cancellationToken);
-        }
 
         private async Task PerformChannelSearchAsync(StreamHandlerArgs<PerformChannelSearchArgs> args)
         {
@@ -362,42 +294,6 @@ namespace XarChat.Backend.UrlHandlers.XCHostFunctions.SessionNamespaces.LogSearc
         }
     }
 
-    public class GetHintsFromTermArgs : StreamCommandMessage
-    {
-        [JsonPropertyName("logsFor")]
-        public string LogsFor { get; set; } = "";
-
-        [JsonPropertyName("kind")]
-        public string Kind { get; set; } = "";
-
-        [JsonPropertyName("term")]
-        public string Term { get; set; } = "";
-    }
-
-    public class GotHintsFromTermResponse : StreamCommandMessage
-    {
-        [JsonPropertyName("hints")]
-        public List<string> Hints { get; set; } = new List<string>();
-    }
-
-    public class ValidateSearchTextArgs : StreamCommandMessage
-    {
-        [JsonPropertyName("logsFor")]
-        public string LogsFor { get; set; } = "";
-
-        [JsonPropertyName("kind")]
-        public string Kind { get; set; } = "";
-
-        [JsonPropertyName("searchText")]
-        public string SearchText { get; set; } = "";
-    }
-
-    public class ValidatedSearchTextResponse: StreamCommandMessage
-    {
-        [JsonPropertyName("isValid")]
-        public bool IsValid { get; set; }
-    }
-
     public class PerformChannelSearchArgs : StreamCommandMessage
     {
         [JsonPropertyName("searchText")]
@@ -539,10 +435,6 @@ namespace XarChat.Backend.UrlHandlers.XCHostFunctions.SessionNamespaces.LogSearc
 
 
 
-    [JsonSerializable(typeof(GetHintsFromTermArgs))]
-    [JsonSerializable(typeof(GotHintsFromTermResponse))]
-    [JsonSerializable(typeof(ValidateSearchTextArgs))]
-    [JsonSerializable(typeof(ValidatedSearchTextResponse))]
     [JsonSerializable(typeof(PerformChannelSearchArgs))]
     [JsonSerializable(typeof(PerformedChannelSearchResponse))]
     [JsonSerializable(typeof(PerformPMConvoSearchArgs))]

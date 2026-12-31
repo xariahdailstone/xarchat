@@ -12,7 +12,6 @@ import { UpdateCheckerState } from "../../UpdateCheckerClient";
 import { LogMessageType, LogChannelMessage, LogPMConvoMessage, HostWindowState, EIconSearchResults, ConfigKeyValue, ChooseLocalFileOptions, HostLocaleInfo } from "../HostInterop";
 import { HostInteropLogFileMaintenance } from "../HostInteropLogFileMaintenance";
 import { DateAnchor, ExplicitDate, HostInteropLogSearch, LogSearchKind, LogSearchResult, LogSearchResultChannelMessage, LogSearchResultPMConvoMessage, RecentConversationResult } from "../HostInteropLogSearch";
-import { HostInteropLogSearch2, LogSearch2Results, PerformSearchOptions } from "../HostInteropLogSearch2";
 import { ChatWebSocket, HostInteropBase, IHostInterop, NoCorsFetchArgs, NoCorsFetchResult, UrlLaunchedEventArgs } from "../IHostInterop";
 
 export class NullHostInterop extends HostInteropBase implements IHostInterop {
@@ -184,8 +183,6 @@ export class NullHostInterop extends HostInteropBase implements IHostInterop {
 
     logSearch: HostInteropLogSearch = new NullHostInteropLogSearch();
 
-    logSearch2: HostInteropLogSearch2 = new NullHostInteropLogSearch2();
-
     logFileMaintenance: HostInteropLogFileMaintenance = new NullHostInteropLogFileMaintenance();
 
     async chooseLocalFileAsync(options?: ChooseLocalFileOptions): Promise<string | null> {
@@ -264,12 +261,6 @@ export class NullHostInterop extends HostInteropBase implements IHostInterop {
 }
 
 class NullHostInteropLogSearch implements HostInteropLogSearch {
-    async getHintsFromTermAsync(logsFor: CharacterName, kind: LogSearchKind, term: string, cancellationToken: CancellationToken): Promise<string[]> {
-        return [];
-    }
-    async validateSearchTextAsync(logsFor: CharacterName, kind: LogSearchKind, searchText: string, cancellationToken: CancellationToken): Promise<boolean> {
-        return false;
-    }
     async performSearchAsync(logsFor: CharacterName, kind: LogSearchKind, searchText: string, dateAnchor: DateAnchor, date: Date, maxEntries: number, cancellationToken: CancellationToken): Promise<LogSearchResult[]> {
         return [];
     }
@@ -302,12 +293,6 @@ class NullHostInteropLogSearch implements HostInteropLogSearch {
         myCharName: string, interlocutorCharName: string,
         fromDate: ExplicitDate, toDate: ExplicitDate, cancellationToken: CancellationToken): Promise<LogSearchResultPMConvoMessage[]> {
         return [];
-    }
-}
-
-class NullHostInteropLogSearch2 implements HostInteropLogSearch2 {
-    async performSearchAsync(searchOptions: PerformSearchOptions, cancellationToken: CancellationToken): Promise<LogSearch2Results> {
-        return { resultCount: 0 };
     }
 }
 
