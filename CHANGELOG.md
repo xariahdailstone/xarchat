@@ -144,3 +144,4 @@
 * Added support for the new profile image galleries.
 * Fixed some dialogs moving around incorrectly when tooltips are being shown.
 * Increased the number of supported simultaneous logins from 3 to 5.
+* Fixed the typing indicator icon not showing up correctly on PM conversations in the left bar.
