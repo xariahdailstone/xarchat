@@ -12,7 +12,7 @@
     color: var(--fg-level-1);
 
     /* border: 1px solid var(--bg-level-2); */
-    padding: 6px 16px;
+    padding: 6px 0px;
 
     display: grid;
     grid-template-rows: 1fr auto 1fr;

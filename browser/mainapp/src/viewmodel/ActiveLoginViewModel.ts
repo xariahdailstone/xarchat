@@ -33,7 +33,6 @@ import { Logger, Logging } from "../util/Logger.js";
 import { CatchUtils } from "../util/CatchUtils.js";
 import { ContextMenuPopupItemViewModel, ContextMenuPopupViewModel } from "./popups/ContextMenuPopupViewModel.js";
 import { MiscTabViewModel } from "./MiscTabViewModel.js";
-import { LogSearchViewModel } from "./LogSearchViewModel.js";
 import { DateAnchor } from "../util/hostinterop/HostInteropLogSearch.js";
 import { URLUtils } from "../util/URLUtils.js";
 import { SlashCommandViewModel } from "./SlashCommandViewModel.js";
@@ -42,7 +41,6 @@ import { StringUtils } from "../util/StringUtils.js";
 import { NamedObservableExpression, ObservableExpression } from "../util/ObservableExpression.js";
 import { InAppToastViewModel } from "./InAppToastViewModel.js";
 import { InAppToastManagerViewModel } from "./InAppToastManagerViewModel.js";
-import { LogSearch2ViewModel } from "./newlogsearch/LogSearch2ViewModel.js";
 import { PartnerSearchViewModel } from "./PartnerSearchViewModel.js";
 import { AutoAdManager } from "../util/AutoAdManager.js";
 import { NicknameSet } from "../shared/NicknameSet.js";
@@ -1411,7 +1409,7 @@ export class ActiveLoginViewModel extends ObservableBase implements IDisposable 
     }
 }
 
-export type SelectedChannel = ChannelViewModel | AddChannelsViewModel | LogSearchViewModel | LogSearch2ViewModel | LogSearch3ViewModel;
+export type SelectedChannel = ChannelViewModel | AddChannelsViewModel | LogSearch3ViewModel;
 
 export interface SelectableTab {
     isTabActive: boolean;

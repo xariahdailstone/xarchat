@@ -7,7 +7,6 @@ import { AppViewModel } from "../../viewmodel/AppViewModel";
 import { CancellationToken } from "../CancellationTokenSource";
 import { IDisposable } from "../Disposable";
 import { HostInteropLogSearch } from "./HostInteropLogSearch";
-import { HostInteropLogSearch2 } from "./HostInteropLogSearch2";
 import { IdleDetectionUserState, IdleDetectionScreenState } from "../IdleDetection";
 import { UpdateCheckerState } from "../UpdateCheckerClient";
 import { LogMessageType, LogChannelMessage, LogPMConvoMessage, HostWindowState, EIconSearchResults, ConfigKeyValue, ChooseLocalFileOptions, HostLocaleInfo } from "./HostInterop";
@@ -89,7 +88,6 @@ export interface IHostInterop {
     registerConfigChangeCallback(callback: (value: ConfigKeyValue) => void): IDisposable;
 
     readonly logSearch: HostInteropLogSearch;
-    readonly logSearch2: HostInteropLogSearch2;
 
     readonly logFileMaintenance: HostInteropLogFileMaintenance;
 

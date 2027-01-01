@@ -2,10 +2,6 @@ import { CharacterName } from "../../shared/CharacterName";
 import { CancellationToken } from "../CancellationTokenSource";
 
 export interface HostInteropLogSearch {
-    getHintsFromTermAsync(logsFor: CharacterName, kind: LogSearchKind, term: string, cancellationToken: CancellationToken): Promise<string[]>
-
-    validateSearchTextAsync(logsFor: CharacterName, kind: LogSearchKind, searchText: string, cancellationToken: CancellationToken): Promise<boolean>;
-
     performSearchAsync(logsFor: CharacterName, kind: LogSearchKind, searchText: string, 
         dateAnchor: DateAnchor, date: Date, maxEntries: number, cancellationToken: CancellationToken): Promise<LogSearchResult[]>;
 

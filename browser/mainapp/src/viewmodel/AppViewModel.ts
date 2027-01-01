@@ -45,6 +45,8 @@ import { DataCollectionOptInDialogViewModel } from "./dialogs/DataCollectionOptI
 import { EIconFavoriteBlockViewModel } from "./EIconFavoriteBlockViewModel.js";
 import { KeyCodes } from "../util/KeyCodes.js";
 
+const MAX_SIMULTANEOUS_LOGINS = 5;
+
 export class AppViewModel extends ObservableBase {
     constructor(configBlock: ConfigBlock) {
         super();
@@ -430,6 +432,9 @@ export class AppViewModel extends ObservableBase {
 
     @observableProperty
     readonly logins: Collection<ActiveLoginViewModel> = new Collection<ActiveLoginViewModel>();
+
+    @observableProperty
+    get canLoginMore(): boolean { return this.logins.length < MAX_SIMULTANEOUS_LOGINS; }
 
     private _currentlySelectedSession: (ActiveLoginViewModel | null) = null;
     @observableProperty
