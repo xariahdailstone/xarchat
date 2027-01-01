@@ -248,6 +248,7 @@
 .sectionitems-item-icon-container {
     grid-area: icon;
     position: relative;
+    overflow-y: visible;
 }
 .sectionitems-item-icon { 
     z-index: 1;
@@ -293,7 +294,8 @@ x-litestatusdot {
     z-index: 2;
     position: absolute;
     right: -5px;
-    top: -9px;
+    top: -6px;
+    overflow-y: visible;
 }
 .sectionitems-item-typingindicator-container .typingstatusindicator-icon {
     max-width: 20px;
@@ -303,6 +305,7 @@ x-litestatusdot {
     color: var(--fg-level-3);
     --dot1color: white;
     filter: drop-shadow(0px 0px 6px black);
+    overflow-y: visible;
 }
 
 .sectionitems-item-typingindicator-container .typingstatusindicator-icon.typingstatus-idle {
@@ -467,6 +470,10 @@ x-litestatusdot {
         .sectionitems-item-icon {
             --icon-width: 22px;
             --icon-height: 2px;
+        }
+
+        .sectionitems-item-typingindicator-container {
+            top: -3px;
         }
     }
 }

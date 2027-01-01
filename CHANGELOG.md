@@ -143,3 +143,4 @@
   stopped showing properly.
 * Added support for the new profile image galleries.
 * Fixed some dialogs moving around incorrectly when tooltips are being shown.
+* Fixed the typing indicator icon not showing up correctly on PM conversations in the left bar.
